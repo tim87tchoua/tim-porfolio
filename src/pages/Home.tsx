@@ -31,16 +31,20 @@ const navLinks = [
 
 const focusAreas = [
   {
-    title: "Threat monitoring",
-    description: "Monitor security signals to support detection, investigation, and informed response.",
+    title: "Digital forensics and incident response",
+    description: "Investigate data breaches through evidence preservation, log and disk analysis, timeline reconstruction, and incident containment.",
   },
   {
-    title: "Cloud environment monitoring",
-    description: "Monitor cloud environments for relevant security events and changes.",
+    title: "Network discovery and traffic analysis",
+    description: "Identify devices and exposed services, then analyze network traffic for unauthorized connections and suspicious data flows.",
   },
   {
-    title: "Rapid threat containment",
-    description: "Focus on timely, coordinated containment to limit the impact of security incidents.",
+    title: "Vulnerability assessment and remediation",
+    description: "Assess systems for known vulnerabilities and misconfigurations, prioritize findings, and document remediation steps.",
+  },
+  {
+    title: "Red Team",
+    description: "Simulate adversary tactics in authorized environments to test blue team operations, cloud monitoring, and rapid threat containment.",
   },
 ]
 
@@ -138,29 +142,15 @@ export default function Home() {
             About
           </Text>
           <Heading as="h2" size="lg" mt={4} color="white">
-            Practical security work, backed by public projects and hands-on labs.
+            Broad cybersecurity knowledge, demonstrated through projects and case studies.
           </Heading>
         </Box>
 
-        <SimpleGrid columns={{ base: 1, lg: 2 }} gap={8} mt={10}>
+        <SimpleGrid columns={1} w="full" gap={8} mt={10}>
           <Box bg="whiteAlpha.100" borderRadius="2xl" p={8} border="1px solid" borderColor="whiteAlpha.200">
-            <Text color="gray.200">
-              My GitHub portfolio documents hands-on work across SIEM and file integrity monitoring, network traffic analysis, security tooling, and infrastructure labs.
+            <Text color="gray.200" fontSize={{ base: "lg", md: "xl" }} lineHeight="tall" fontStyle="italic">
+              Dedicated cybersecurity professional and practitioner equipped with comprehensive knowledge across fundamental and advanced security domains. This includes mastery over essential cybersecurity principles (the CIA triad: Confidentiality, Integrity, and Availability), risk management frameworks, compliance and regulatory standards (such as GDPR and HIPAA), network security fundamentals, secure coding practices (OWASP Top 10), cloud security models (IaaS, PaaS, SaaS), IoT/OT security, human factors, incident response, business continuity, and advanced threat defense (APTs, AI in cybersecurity, and quantum cryptography).
             </Text>
-          </Box>
-          <Box bg="whiteAlpha.100" borderRadius="2xl" p={8} border="1px solid" borderColor="whiteAlpha.200">
-            <Box as="ul" listStyleType="none" p={0} m={0} color="gray.200">
-              {[
-                "SIEM monitoring and threat detection",
-                "Cloud environment monitoring",
-                "Threat containment and investigation",
-                "Security and systems administration labs",
-              ].map((item) => (
-                <Box as="li" key={item} mb={3}>
-                  • {item}
-                </Box>
-              ))}
-            </Box>
           </Box>
         </SimpleGrid>
       </Box>
@@ -190,7 +180,7 @@ export default function Home() {
           Selected work
         </Text>
         <Heading as="h2" size="lg" mt={4} color="white">
-          Selected projects from my public repositories.
+          Selected cybersecurity projects and case studies.
         </Heading>
 
         <SimpleGrid columns={{ base: 1, md: 2, xl: 3 }} gap={6} mt={10}>
@@ -209,19 +199,21 @@ export default function Home() {
                   </Badge>
                 ))}
               </HStack>
-              <Link
-                href={project.repository}
-                target="_blank"
-                rel="noopener noreferrer"
-                color="cyan.300"
-                display="inline-flex"
-                alignItems="center"
-                gap={2}
-                mt={6}
-                aria-label={`View ${project.title} on GitHub`}
-              >
-                <FaGithub /> View repository
-              </Link>
+              {project.repository && (
+                <Link
+                  href={project.repository}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  color="cyan.300"
+                  display="inline-flex"
+                  alignItems="center"
+                  gap={2}
+                  mt={6}
+                  aria-label={`View ${project.title} on GitHub`}
+                >
+                  <FaGithub /> View repository
+                </Link>
+              )}
               {project.liveUrl && (
                 <Link
                   href={project.liveUrl}

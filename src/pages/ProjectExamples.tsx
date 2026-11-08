@@ -39,7 +39,7 @@ export default function ProjectExamples({ slug }: { slug: string }) {
 
       <Box maxW="820px" mx="auto">
         <Text color="cyan.300" fontSize="sm" letterSpacing="0.18em" textTransform="uppercase">
-          GitHub project
+          Project overview
         </Text>
         <Heading as="h1" fontSize={{ base: "3xl", md: "5xl" }} color="white" mt={4}>
           {project.title}
@@ -62,11 +62,13 @@ export default function ProjectExamples({ slug }: { slug: string }) {
               <Button colorScheme="cyan">Visit website</Button>
             </Link>
           )}
-          <Link href={project.repository} target="_blank" rel="noopener noreferrer" _hover={{ textDecoration: "none" }}>
-            <Button variant={project.liveUrl ? "outline" : "solid"} borderColor="cyan.400" color={project.liveUrl ? "white" : undefined}>
-              <FaGithub /> View on GitHub
-            </Button>
-          </Link>
+          {project.repository && (
+            <Link href={project.repository} target="_blank" rel="noopener noreferrer" _hover={{ textDecoration: "none" }}>
+              <Button variant={project.liveUrl ? "outline" : "solid"} borderColor="cyan.400" color={project.liveUrl ? "white" : undefined}>
+                <FaGithub /> View on GitHub
+              </Button>
+            </Link>
+          )}
           <Link href="/#projects" _hover={{ textDecoration: "none" }}>
             <Button variant="outline" borderColor="gray.500" color="white">
               All projects
