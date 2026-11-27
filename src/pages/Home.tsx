@@ -32,19 +32,19 @@ const navLinks = [
 const focusAreas = [
   {
     title: "Digital forensics and incident response",
-    description: "Investigate data breaches through evidence preservation, log and disk analysis, timeline reconstruction, and incident containment.",
+    description: "Triage simulated account and endpoint compromises by correlating identity, cloud, endpoint, and network evidence; preserve artifacts, build timelines, and guide containment and recovery.",
   },
   {
     title: "Network discovery and traffic analysis",
-    description: "Identify devices and exposed services, then analyze network traffic for unauthorized connections and suspicious data flows.",
+    description: "Identify exposed services and analyze packet, flow, DNS, and proxy telemetry to investigate suspicious outbound transfers, command-and-control indicators, and lateral movement.",
   },
   {
     title: "Vulnerability assessment and remediation",
-    description: "Assess systems for known vulnerabilities and misconfigurations, prioritize findings, and document remediation steps.",
+    description: "Assess exposed services and security misconfigurations, prioritize risks, and recommend practical remediation such as least-privilege access, stronger audit protections, and LSASS hardening.",
   },
   {
-    title: "Red Team",
-    description: "Simulate adversary tactics in authorized environments to test blue team operations, cloud monitoring, and rapid threat containment.",
+    title: "Threat simulation and detection engineering",
+    description: "Use realistic incident scenarios to practice alert triage, correlate telemetry with MITRE ATT&CK, and strengthen SIEM detections and incident-response playbooks.",
   },
 ]
 
@@ -149,7 +149,7 @@ export default function Home() {
         <SimpleGrid columns={1} w="full" gap={8} mt={10}>
           <Box bg="whiteAlpha.100" borderRadius="2xl" p={8} border="1px solid" borderColor="whiteAlpha.200">
             <Text color="gray.200" fontSize={{ base: "lg", md: "xl" }} lineHeight="tall" fontStyle="italic">
-              Dedicated cybersecurity professional and practitioner equipped with comprehensive knowledge across fundamental and advanced security domains. This includes mastery over essential cybersecurity principles (the CIA triad: Confidentiality, Integrity, and Availability), risk management frameworks, compliance and regulatory standards (such as GDPR and HIPAA), network security fundamentals, secure coding practices (OWASP Top 10), cloud security models (IaaS, PaaS, SaaS), IoT/OT security, human factors, incident response, business continuity, and advanced threat defense (APTs, AI in cybersecurity, and quantum cryptography).
+              Cybersecurity practitioner focused on incident response, threat hunting, digital forensics, cloud and endpoint security, network traffic analysis, and vulnerability assessment. Through hands-on labs and simulated case studies, I correlate identity, cloud, endpoint, and network telemetry, preserve evidence, reconstruct timelines, and recommend practical containment and hardening measures.
             </Text>
           </Box>
         </SimpleGrid>

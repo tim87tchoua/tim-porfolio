@@ -57,6 +57,11 @@ export default function ProjectExamples({ slug }: { slug: string }) {
         </HStack>
 
         <Flex mt={10} gap={4} wrap="wrap">
+          {project.documentUrl && (
+            <Link href={project.documentUrl} download _hover={{ textDecoration: "none" }}>
+              <Button colorScheme="cyan">Download case study</Button>
+            </Link>
+          )}
           {project.liveUrl && (
             <Link href={project.liveUrl} target="_blank" rel="noopener noreferrer" _hover={{ textDecoration: "none" }}>
               <Button colorScheme="cyan">Visit website</Button>
