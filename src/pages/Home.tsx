@@ -63,6 +63,8 @@ export default function Home() {
               objectFit="contain"
               borderRadius="md"
               flexShrink={0}
+              transition="all 0.25s ease"
+              _hover={{ filter: "brightness(1.12)", boxShadow: "0 0 20px rgba(34, 211, 238, 0.45)" }}
             />
             <Text fontSize="sm" letterSpacing="0.2em" textTransform="uppercase" color="cyan.300">
               Timothee DJOUOKEP TCHOUAMOU
@@ -131,7 +133,16 @@ export default function Home() {
             p={6}
             boxShadow="0 0 40px rgba(34, 211, 238, 0.2)"
           >
-            <Image src={profileImage} alt="Timothee DJOUOKEP TCHOUAMOU portrait" borderRadius="xl" objectFit="cover" w="full" h="420px" />
+            <Image
+              src={profileImage}
+              alt="Timothee DJOUOKEP TCHOUAMOU portrait"
+              borderRadius="xl"
+              objectFit="cover"
+              w="full"
+              h="420px"
+              transition="all 0.25s ease"
+              _hover={{ filter: "brightness(1.12)", boxShadow: "0 0 20px rgba(34, 211, 238, 0.45)" }}
+            />
           </Box>
         </Box>
       </Stack>
@@ -201,6 +212,8 @@ export default function Home() {
                   border="1px solid"
                   borderColor="whiteAlpha.300"
                   mb={5}
+                  transition="all 0.25s ease"
+                  _hover={{ filter: "brightness(1.12)", boxShadow: "0 0 20px rgba(34, 211, 238, 0.45)" }}
                 />
               )}
               <HStack wrap="wrap" gap={2}>
