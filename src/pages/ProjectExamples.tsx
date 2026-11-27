@@ -6,6 +6,7 @@ import {
   Heading,
   HStack,
   Link,
+  SimpleGrid,
   Stack,
   Text,
 } from "@chakra-ui/react"
@@ -56,10 +57,49 @@ export default function ProjectExamples({ slug }: { slug: string }) {
           ))}
         </HStack>
 
+        {project.toolingGroups && (
+          <Box mt={12}>
+            <Heading as="h2" fontSize="2xl" color="white">
+              Investigation tools and evidence sources
+            </Heading>
+            {project.incidentId && (
+              <Text color="cyan.200" mt={3}>
+                Incident reference: {project.incidentId}
+              </Text>
+            )}
+            <SimpleGrid columns={{ base: 1, md: 2 }} gap={4} mt={6}>
+              {project.toolingGroups.map((group) => (
+                <Box
+                  key={group.category}
+                  bg="whiteAlpha.100"
+                  border="1px solid"
+                  borderColor="whiteAlpha.200"
+                  borderRadius="xl"
+                  p={5}
+                >
+                  <Heading as="h3" size="sm" color="cyan.200">
+                    {group.category}
+                  </Heading>
+                  <Text color="white" mt={3} fontSize="sm" lineHeight="tall">
+                    {group.tools.join(" · ")}
+                  </Text>
+                  <Text color="gray.300" mt={3} fontSize="sm" lineHeight="tall">
+                    {group.usage}
+                  </Text>
+                </Box>
+              ))}
+            </SimpleGrid>
+          </Box>
+        )}
+
         <Flex mt={10} gap={4} wrap="wrap">
-          {project.documentUrl && (
-            <Link href={project.documentUrl} download _hover={{ textDecoration: "none" }}>
-              <Button colorScheme="cyan">Download case study</Button>
+          {project.caseStudyRequest && (
+            <Link
+              href={`mailto:tim.25tchoua@gmail.com?subject=${encodeURIComponent(`Request for ${project.title} case study`)}`}
+              _hover={{ textDecoration: "none" }}
+              aria-label={`Email to request the ${project.title} case study`}
+            >
+              <Button colorScheme="cyan">Email me to request the case study</Button>
             </Link>
           )}
           {project.liveUrl && (

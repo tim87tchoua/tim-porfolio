@@ -192,6 +192,17 @@ export default function Home() {
                 </Heading>
               </Link>
               <Text color="gray.200" mb={5}>{project.summary}</Text>
+              {project.imageUrl && (
+                <Image
+                  src={project.imageUrl}
+                  alt={project.imageAlt ?? `${project.title} project diagram`}
+                  width="100%"
+                  borderRadius="lg"
+                  border="1px solid"
+                  borderColor="whiteAlpha.300"
+                  mb={5}
+                />
+              )}
               <HStack wrap="wrap" gap={2}>
                 {project.technologies.map((tech) => (
                   <Badge key={tech} colorScheme="green" variant="subtle">
